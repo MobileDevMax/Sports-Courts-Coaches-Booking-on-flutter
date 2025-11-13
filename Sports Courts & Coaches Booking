@@ -1,0 +1,85 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(SportsBookingApp());
+
+class SportsBookingApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Sports Courts & Coaches Booking',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  final List<String> items = [
+    'Sports Hall 1',
+    'Sports Hall 2',
+    'Coach Alex',
+    'Coach Maria'
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Select an object to book'),
+      ),
+      body: ListView.builder(
+        itemCount: items.length,
+        itemBuilder: (_, index) {
+          return ListTile(
+            title: Text(items[index]),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => BookingPage(name: items[index]),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class BookingPage extends StatelessWidget {
+  final String name;
+
+  BookingPage({required this.name});
+
+  final List<String> timeSlots = ['09:00', '10:00', '11:00', '12:00', '13:00'];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Booking: $name'),
+      ),
+      body: ListView.builder(
+        itemCount: timeSlots.length,
+        itemBuilder: (_, index) {
+          return ListTile(
+            title: Text('Time: ${timeSlots[index]}'),
+            trailing: ElevatedButton(
+              child: Text('Book'),
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                      content: Text(
+                          'Booked $name at ${timeSlots[index]}')),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
